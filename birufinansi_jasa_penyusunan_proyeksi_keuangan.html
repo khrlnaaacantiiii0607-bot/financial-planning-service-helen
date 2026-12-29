@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BiruFinansi — Jasa Penyusunan Proyeksi Keuangan Bisnis & Pribadi</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Chart.js untuk grafik interaktif -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Phosphor Icons / SVG akan digunakan inline agar ringan & cepat -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        pastel: {
+                            lightest: '#EBF4F8',
+                            light: '#D6E6F2',
+                            medium: '#B9D7EA',
+                            dark: '#769FCD',
+                            accent: '#5482B8',
+                        },
+                        ink: '#2C3E50',
+                        inkLight: '#526577'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Animations & Smooth Styles */
+        body {
+            background-color: #EBF4F8;
+            color: #2C3E50;
+            overflow-x: hidden;
+        }
+
+        /* Floating Animation untuk elemen di Hero */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-14px); }
+        }
+        @keyframes floatMedium {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(1.5deg); }
+        }
+        .animate-float-slow {
+            animation: floatSlow 6s ease-in-out infinite;
+        }
+        .animate-float-medium {
+            animation: floatMedium 4.5s ease-in-out infinite;
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: all 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Soft Card Hover */
+        .service-card {
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+        }
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 35px -10px rgba(118, 159, 205, 0.28);
+            border-color: #769FCD;
+        }
+
+        /* Glassmorphism Nav */
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(185, 215, 234, 0.5);
+        }
+
+        /* Custom Range Slider */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 8px;
+            background: #D6E6F2;
+            border-radius: 9999px;
+            outline: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 22px;
+            height: 22px;
+            background: #769FCD;
+            border: 3px solid #FFFFFF;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(118, 159, 205, 0.5);
+            transition: transform 0.15s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+            background: #5482B8;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-pastel-medium selection:text-ink">
+
+    <!-- 1) Navigation Bar Sticky -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 glass-nav">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#beranda" class="flex items-center gap-2.5 group">
+                    <div class="w-10 h-10 rounded-xl bg-pastel-dark flex items-center justify-center text-white shadow-md shadow-pastel-dark/30 transition-transform duration-300 group-hover:scale-105">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8M14 7h7v7"/>
+                        </svg>
+                    </div>
+                    <span class="text-xl font-bold tracking-tight text-ink">Biru<span class="text-pastel-dark">Finansi</span></span>
+                </a>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-inkLight">
+                    <a href="#beranda" class="hover:text-pastel-dark transition-colors">Beranda</a>
+                    <a href="#layanan" class="hover:text-pastel-dark transition-colors">Layanan</a>
+                    <a href="#kalkulator" class="hover:text-pastel-dark transition-colors">Kalkulator Proyeksi</a>
+                    <a href="#cara-kerja" class="hover:text-pastel-dark transition-colors">Cara Kerja</a>
+                    <a href="#kontak" class="hover:text-pastel-dark transition-colors">Kontak</a>
+                </nav>
+
+                <!-- CTA Button -->
+                <div class="hidden md:flex items-center">
+                    <a href="#kontak" class="px-5 py-2.5 rounded-full bg-pastel-dark hover:bg-pastel-accent text-white text-sm font-semibold shadow-md shadow-pastel-dark/25 transition-all duration-300 hover:-translate-y-0.5">
+                        Konsultasi Gratis
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" aria-label="Buka menu" class="md:hidden p-2 rounded-xl text-ink hover:bg-pastel-light transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white/95 backdrop-blur-md border-t border-pastel-light px-4 pt-3 pb-5 space-y-2 shadow-lg">
+            <a href="#beranda" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-ink hover:bg-pastel-lightest">Beranda</a>
+            <a href="#layanan" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-ink hover:bg-pastel-lightest">Layanan</a>
+            <a href="#kalkulator" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-ink hover:bg-pastel-lightest">Kalkulator Proyeksi</a>
+            <a href="#cara-kerja" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-ink hover:bg-pastel-lightest">Cara Kerja</a>
+            <a href="#kontak" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-ink hover:bg-pastel-lightest">Kontak</a>
+            <a href="#kontak" class="mobile-link block text-center mt-3 px-5 py-3 rounded-full bg-pastel-dark text-white text-sm font-semibold shadow-sm">
+                Konsultasi Gratis
+            </a>
+        </div>
+    </header>
+
+    <!-- 2) Hero Section -->
+    <section id="beranda" class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden">
+        <!-- Decorative Soft Background Blobs -->
+        <div class="absolute top-16 -left-24 w-80 h-80 bg-pastel-medium/40 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 -right-24 w-96 h-96 bg-pastel-light/70 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Content -->
+                <div class="lg:col-span-6 space-y-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-pastel-medium/60 shadow-sm text-xs sm:text-sm font-medium text-pastel-accent">
+                        <span class="w-2 h-2 rounded-full bg-pastel-dark animate-pulse"></span>
+                        Mitra Perencanaan & Proyeksi Keuangan Terpercaya
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-ink leading-[1.15] tracking-tight">
+                        Rencanakan Masa Depan <span class="text-pastel-dark">Finansial</span> dengan Jelas & Terukur
+                    </h1>
+                    <p class="text-base sm:text-lg text-inkLight leading-relaxed max-w-xl mx-auto lg:mx-0">
+                        Kami membantu bisnis dan individu menyusun proyeksi arus kas, laba rugi, hingga studi kelayakan agar setiap keputusan finansial Anda terasa lebih tenang, akurat, dan siap bertumbuh.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#kontak" class="w-full sm:w-auto px-8 py-4 rounded-full bg-pastel-dark hover:bg-pastel-accent text-white font-semibold shadow-lg shadow-pastel-dark/30 transition-all duration-300 hover:-translate-y-1 text-center">
+                            Mulai Proyeksi Sekarang
+                        </a>
+                        <a href="#kalkulator" class="w-full sm:w-auto px-8 py-4 rounded-full bg-white hover:bg-pastel-light text-ink font-semibold border border-pastel-medium transition-all duration-300 flex items-center justify-center gap-2">
+                            <span>Coba Kalkulator</span>
+                            <svg class="w-4 h-4 text-pastel-dark" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Interactive Visual / Floating Cards -->
+                <div class="lg:col-span-6 relative">
+                    <div class="relative mx-auto max-w-lg animate-float-slow">
+                        <!-- Main Card Preview -->
+                        <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl shadow-pastel-dark/15 border border-pastel-light">
+                            <div class="flex items-center justify-between mb-6">
+                                <div>
+                                    <p class="text-xs font-semibold uppercase tracking-wider text-pastel-dark">Simulasi Proyeksi</p>
+                                    <h3 class="text-lg font-bold text-ink">Pertumbuhan Aset Tahunan</h3>
+                                </div>
+                                <span class="px-3 py-1 rounded-full bg-pastel-lightest text-pastel-accent text-xs font-bold">+24.8% YoY</span>
+                            </div>
+                            <div class="h-48 w-full">
+                                <canvas id="heroMiniChart"></canvas>
+                            </div>
+                            <div class="mt-6 pt-5 border-t border-pastel-lightest grid grid-cols-3 gap-4 text-center">
+                                <div>
+                                    <p class="text-xs text-inkLight">Arus Kas</p>
+                                    <p class="text-sm font-bold text-ink mt-0.5">Positif</p>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-inkLight">Rasio Sehat</p>
+                                    <p class="text-sm font-bold text-pastel-dark mt-0.5">94 / 100</p>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-inkLight">Risiko</p>
+                                    <p class="text-sm font-bold text-ink mt-0.5">Terkendali</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Floating Badge 1 -->
+                        <div class="hidden sm:flex items-center gap-3 absolute -top-6 -right-6 bg-white px-4 py-3 rounded-2xl shadow-lg shadow-pastel-dark/15 border border-pastel-light animate-float-medium">
+                            <div class="w-10 h-10 rounded-xl bg-pastel-lightest flex items-center justify-center text-pastel-dark">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="text-xs text-inkLight">Akurasi Model</p>
+                                <p class="text-sm font-bold text-ink">Berbasis Data Real</p>
+                            </div>
+                        </div>
+
+                        <!-- Floating Badge 2 -->
+                        <div class="hidden sm:flex items-center gap-3 absolute -bottom-5 -left-6 bg-white px-4 py-3 rounded-2xl shadow-lg shadow-pastel-dark/15 border border-pastel-light animate-float-slow">
+                            <div class="w-10 h-10 rounded-xl bg-pastel-light flex items-center justify-center text-pastel-accent">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="text-xs text-inkLight">Proses Cepat</p>
+                                <p class="text-sm font-bold text-ink">3–5 Hari Kerja</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3) Bagian Keunggulan / Statistik dengan Counter Animation -->
+    <section class="py-12 bg-white/70 border-y border-pastel-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center reveal">
+                <div class="p-4">
+                    <div class="text-3xl sm:text-4xl font-extrabold text-pastel-dark mb-1">
+                        <span class="counter" data-target="250">0</span>+
+                    </div>
+                    <p class="text-sm font-medium text-inkLight">Klien Bisnis & Pribadi</p>
+                </div>
+                <div class="p-4">
+                    <div class="text-3xl sm:text-4xl font-extrabold text-pastel-dark mb-1">
+                        <span class="counter" data-target="98">0</span>%
+                    </div>
+                    <p class="text-sm font-medium text-inkLight">Tingkat Kepuasan Klien</p>
+                </div>
+                <div class="p-4">
+                    <div class="text-3xl sm:text-4xl font-extrabold text-pastel-dark mb-1">
+                        Rp<span class="counter" data-target="45">0</span>M+
+                    </div>
+                    <p class="text-sm font-medium text-inkLight">Nilai Proyeksi Disusun</p>
+                </div>
+                <div class="p-4">
+                    <div class="text-3xl sm:text-4xl font-extrabold text-pastel-dark mb-1">
+                        <span class="counter" data-target="5">0</span>+ Thn
+                    </div>
+                    <p class="text-sm font-medium text-inkLight">Pengalaman Konsultasi</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4) Bagian Layanan -->
+    <section id="layanan" class="py-20 lg:py-28">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <span class="text-sm font-semibold uppercase tracking-wider text-pastel-dark">Layanan Kami</span>
+                <h2 class="mt-2 text-3xl sm:text-4xl font-bold text-ink">Solusi Proyeksi Keuangan yang Disesuaikan untuk Anda</h2>
+                <p class="mt-4 text-inkLight">Setiap bisnis dan individu memiliki tujuan yang berbeda. Kami menyusun dokumen proyeksi yang rapi, mudah dipahami, dan siap digunakan untuk mengambil keputusan.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Card 1 -->
+                <div class="service-card bg-white rounded-3xl p-7 border border-pastel-light shadow-sm reveal">
+                    <div class="w-14 h-14 rounded-2xl bg-pastel-lightest text-pastel-dark flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-ink mb-3">Proyeksi Arus Kas</h3>
+                    <p class="text-sm text-inkLight leading-relaxed mb-5">
+                        Memetakan aliran kas masuk dan keluar bulanan hingga tahunan agar likuiditas usaha selalu aman dan terhindar dari kekurangan dana.
+                    </p>
+                    <a href="#kontak" class="inline-flex items-center text-sm font-semibold text-pastel-dark hover:text-pastel-accent">
+                        Pelajari selengkapnya <span class="ml-1.5">→</span>
+                    </a>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="service-card bg-white rounded-3xl p-7 border border-pastel-light shadow-sm reveal" style="transition-delay: 80ms;">
+                    <div class="w-14 h-14 rounded-2xl bg-pastel-lightest text-pastel-dark flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-ink mb-3">Proyeksi Laba Rugi</h3>
+                    <p class="text-sm text-inkLight leading-relaxed mb-5">
+                        Estimasi pendapatan, HPP, biaya operasional, hingga margin laba bersih selama 1–5 tahun ke depan dengan skenario optimistis dan konservatif.
+                    </p>
+                    <a href="#kontak" class="inline-flex items-center text-sm font-semibold text-pastel-dark hover:text-pastel-accent">
+                        Pelajari selengkapnya <span class="ml-1.5">→</span>
+                    </a>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="service-card bg-white rounded-3xl p-7 border border-pastel-light shadow-sm reveal" style="transition-delay: 160ms;">
+                    <div class="w-14 h-14 rounded-2xl bg-pastel-lightest text-pastel-dark flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-ink mb-3">Studi Kelayakan Bisnis</h3>
+                    <p class="text-sm text-inkLight leading-relaxed mb-5">
+                        Analisis BEP, NPV, IRR, dan Payback Period yang komprehensif untuk meyakinkan investor, bank, maupun mitra bisnis sebelum ekspansi.
+                    </p>
+                    <a href="#kontak" class="inline-flex items-center text-sm font-semibold text-pastel-dark hover:text-pastel-accent">
+                        Pelajari selengkapnya <span class="ml-1.5">→</span>
+                    </a>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="service-card bg-white rounded-3xl p-7 border border-pastel-light shadow-sm reveal" style="transition-delay: 240ms;">
+                    <div class="w-14 h-14 rounded-2xl bg-pastel-lightest text-pastel-dark flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-ink mb-3">Financial Check-up</h3>
+                    <p class="text-sm text-inkLight leading-relaxed mb-5">
+                        Evaluasi kesehatan keuangan pribadi atau UMKM secara menyeluruh, lengkap dengan rekomendasi penghematan, dana darurat, dan strategi pertumbuhan.
+                    </p>
+                    <a href="#kontak" class="inline-flex items-center text-sm font-semibold text-pastel-dark hover:text-pastel-accent">
+                        Pelajari selengkapnya <span class="ml-1.5">→</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5) Kalkulator Simulasi Proyeksi Keuangan Interaktif -->
+    <section id="kalkulator" class="py-20 lg:py-28 bg-pastel-light/50 border-y border-pastel-medium/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+                <span class="text-sm font-semibold uppercase tracking-wider text-pastel-dark">Simulasi Interaktif</span>
+                <h2 class="mt-2 text-3xl sm:text-4xl font-bold text-ink">Kalkulator Proyeksi Keuangan</h2>
+                <p class="mt-4 text-inkLight">Coba geser parameter di bawah ini untuk melihat estimasi pertumbuhan modal atau pendapatan bisnis Anda secara langsung.</p>
+            </div>
+
+            <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-xl shadow-pastel-dark/10 border border-pastel-light reveal">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                    <!-- Controls -->
+                    <div class="lg:col-span-5 space-y-7">
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <label for="initialAmount" class="text-sm font-semibold text-ink">Modal / Pendapatan Awal</label>
+                                <span id="initialAmountDisplay" class="text-sm font-bold text-pastel-dark bg-pastel-lightest px-3 py-1 rounded-lg">Rp 50.000.000</span>
+                            </div>
+                            <input type="range" id="initialAmount" min="5000000" max="500000000" step="5000000" value="50000000">
+                            <div class="flex justify-between text-xs text-inkLight mt-1">
+                                <span>Rp 5 Jt</span>
+                                <span>Rp 500 Jt</span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <label for="growthRate" class="text-sm font-semibold text-ink">Estimasi Pertumbuhan / Tahun</label>
+                                <span id="growthRateDisplay" class="text-sm font-bold text-pastel-dark bg-pastel-lightest px-3 py-1 rounded-lg">15%</span>
+                            </div>
+                            <input type="range" id="growthRate" min="2" max="50" step="1" value="15">
+                            <div class="flex justify-between text-xs text-inkLight mt-1">
+                                <span>2%</span>
+                                <span>50%</span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <label for="durationYears" class="text-sm font-semibold text-ink">Jangka Waktu Proyeksi</label>
+                                <span id="durationYearsDisplay" class="text-sm font-bold text-pastel-dark bg-pastel-lightest px-3 py-1 rounded-lg">5 Tahun</span>
+                            </div>
+                            <input type="range" id="durationYears" min="1" max="15" step="1" value="5">
+                            <div class="flex justify-between text-xs text-inkLight mt-1">
+                                <span>1 Tahun</span>
+                                <span>15 Tahun</span>
+                            </div>
+                        </div>
+
+                        <!-- Result Summary Box -->
+                        <div class="p-5 rounded-2xl bg-pastel-lightest border border-pastel-medium/50 space-y-2">
+                            <p class="text-xs font-medium text-inkLight uppercase tracking-wider">Estimasi Nilai Akhir Proyeksi</p>
+                            <p id="finalResultDisplay" class="text-2xl sm:text-3xl font-extrabold text-ink">Rp 100.567.859</p>
+                            <p class="text-xs text-pastel-accent font-medium">
+                                Total potensi kenaikan: <span id="totalGainDisplay">+Rp 50.567.859</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Chart Container -->
+                    <div class="lg:col-span-7">
+                        <div class="bg-pastel-lightest/50 rounded-2xl p-4 sm:p-6 border border-pastel-light">
+                            <div class="h-72 sm:h-80 w-full relative">
+                                <canvas id="projectionChart"></canvas>
+                            </div>
+                            <p class="text-xs text-center text-inkLight mt-4">
+                                *Simulasi menggunakan perhitungan pertumbuhan majemuk (*compound growth*) tahunan untuk gambaran awal.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6) Bagian Alur Kerja (4 Langkah Mudah) -->
+    <section id="cara-kerja" class="py-20 lg:py-28">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <span class="text-sm font-semibold uppercase tracking-wider text-pastel-dark">Alur Kerja</span>
+                <h2 class="mt-2 text-3xl sm:text-4xl font-bold text-ink">4 Langkah Mudah Bersama BiruFinansi</h2>
+                <p class="mt-4 text-inkLight">Proses yang transparan, terstruktur, dan nyaman agar Anda dapat fokus menjalankan bisnis atau aktivitas utama Anda.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 relative">
+                <!-- Step 1 -->
+                <div class="relative bg-white rounded-3xl p-7 border border-pastel-light shadow-sm reveal">
+                    <div class="w-12 h-12 rounded-2xl bg-pastel-dark text-white font-bold text-lg flex items-center justify-center mb-5 shadow-md shadow-pastel-dark/25">01</div>
+                    <h3 class="text-lg font-bold text-ink mb-2">Konsultasi Awal</h3>
+                    <p class="text-sm text-inkLight leading-relaxed">Diskusi santai mengenai tujuan keuangan, skala bisnis, dan kebutuhan dokumen proyeksi Anda.</p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="relative bg-white rounded-3xl p-7 border border-pastel-light shadow-sm reveal" style="transition-delay: 100ms;">
+                    <div class="w-12 h-12 rounded-2xl bg-pastel-dark text-white font-bold text-lg flex items-center justify-center mb-5 shadow-md shadow-pastel-dark/25">02</div>
+                    <h3 class="text-lg font-bold text-ink mb-2">Pengumpulan Data</h3>
+                    <p class="text-sm text-inkLight leading-relaxed">Mengumpulkan data historis, asumsi penjualan, serta rencana biaya dengan jaminan kerahasiaan penuh.</p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="relative bg-white rounded-3xl p-7 border border-pastel-light shadow-sm reveal" style="transition-delay: 200ms;">
+                    <div class="w-12 h-12 rounded-2xl bg-pastel-dark text-white font-bold text-lg flex items-center justify-center mb-5 shadow-md shadow-pastel-dark/25">03</div>
+                    <h3 class="text-lg font-bold text-ink mb-2">Penyusunan Model</h3>
+                    <p class="text-sm text-inkLight leading-relaxed">Tim analis kami membangun proyeksi keuangan interaktif (Excel & PDF) beserta visualisasi grafik yang jelas.</p>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="relative bg-white rounded-3xl p-7 border border-pastel-light shadow-sm reveal" style="transition-delay: 300ms;">
+                    <div class="w-12 h-12 rounded-2xl bg-pastel-dark text-white font-bold text-lg flex items-center justify-center mb-5 shadow-md shadow-pastel-dark/25">04</div>
+                    <h3 class="text-lg font-bold text-ink mb-2">Presentasi & Revisi</h3>
+                    <p class="text-sm text-inkLight leading-relaxed">Kami memaparkan hasil analisis dan membuka sesi penyesuaian agar dokumen benar-benar siap digunakan.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7) Formulir Konsultasi / Pemesanan -->
+    <section id="kontak" class="py-20 lg:py-28 bg-pastel-light/60 border-t border-pastel-medium/40">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl p-8 sm:p-12 shadow-xl shadow-pastel-dark/10 border border-pastel-light reveal">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                    <!-- Info Side -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <span class="text-sm font-semibold uppercase tracking-wider text-pastel-dark">Hubungi Kami</span>
+                        <h2 class="text-3xl font-bold text-ink leading-tight">Siap Menyusun Proyeksi Keuangan Anda?</h2>
+                        <p class="text-sm text-inkLight leading-relaxed">
+                            Isi formulir di samping untuk menjadwalkan sesi konsultasi awal secara gratis. Tim kami akan menghubungi Anda dalam waktu maksimal 1x24 jam kerja.
+                        </p>
+                        <div class="space-y-4 pt-2">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-pastel-lightest text-pastel-dark flex items-center justify-center shrink-0">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                                    </svg>
+                                </div>
+                                <span class="text-sm font-medium text-ink">halo@birufinansi.id</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-pastel-lightest text-pastel-dark flex items-center justify-center shrink-0">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                                    </svg>
+                                </div>
+                                <span class="text-sm font-medium text-ink">+62 812-3456-7890</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-pastel-lightest text-pastel-dark flex items-center justify-center shrink-0">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                    </svg>
+                                </div>
+                                <span class="text-sm font-medium text-ink">Jawa Timur & Layanan Online Seluruh Indonesia</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Form Side -->
+                    <div class="lg:col-span-7">
+                        <form id="consultationForm" class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="nama" class="block text-xs font-semibold text-ink mb-1.5">Nama Lengkap</label>
+                                    <input type="text" id="nama" required placeholder="Contoh: Budi Santoso"
+                                        class="w-full px-4 py-3 rounded-xl bg-pastel-lightest border border-pastel-medium/60 text-sm text-ink placeholder-inkLight/60 focus:outline-none focus:ring-2 focus:ring-pastel-dark focus:bg-white transition">
+                                </div>
+                                <div>
+                                    <label for="whatsapp" class="block text-xs font-semibold text-ink mb-1.5">No. WhatsApp / Telepon</label>
+                                    <input type="tel" id="whatsapp" required placeholder="Contoh: 0812xxxxxxxx"
+                                        class="w-full px-4 py-3 rounded-xl bg-pastel-lightest border border-pastel-medium/60 text-sm text-ink placeholder-inkLight/60 focus:outline-none focus:ring-2 focus:ring-pastel-dark focus:bg-white transition">
+                                </div>
+                            </div>
+                            <div>
+                                <label for="email" class="block text-xs font-semibold text-ink mb-1.5">Alamat Email</label>
+                                <input type="email" id="email" required placeholder="nama@perusahaan.com"
+                                    class="w-full px-4 py-3 rounded-xl bg-pastel-lightest border border-pastel-medium/60 text-sm text-ink placeholder-inkLight/60 focus:outline-none focus:ring-2 focus:ring-pastel-dark focus:bg-white transition">
+                            </div>
+                            <div>
+                                <label for="layananSelect" class="block text-xs font-semibold text-ink mb-1.5">Layanan yang Dibutuhkan</label>
+                                <select id="layananSelect"
+                                    class="w-full px-4 py-3 rounded-xl bg-pastel-lightest border border-pastel-medium/60 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-pastel-dark focus:bg-white transition">
+                                    <option value="Proyeksi Arus Kas">Proyeksi Arus Kas</option>
+                                    <option value="Proyeksi Laba Rugi">Proyeksi Laba Rugi</option>
+                                    <option value="Studi Kelayakan Bisnis">Studi Kelayakan Bisnis</option>
+                                    <option value="Financial Check-up">Financial Check-up Pribadi / UMKM</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="pesan" class="block text-xs font-semibold text-ink mb-1.5">Ceritakan Singkat Kebutuhan Anda</label>
+                                <textarea id="pesan" rows="3" placeholder="Misal: Saya membutuhkan proyeksi keuangan 3 tahun untuk pengajuan modal usaha kafe..."
+                                    class="w-full px-4 py-3 rounded-xl bg-pastel-lightest border border-pastel-medium/60 text-sm text-ink placeholder-inkLight/60 focus:outline-none focus:ring-2 focus:ring-pastel-dark focus:bg-white transition resize-none"></textarea>
+                            </div>
+                            <button type="submit"
+                                class="w-full py-3.5 rounded-full bg-pastel-dark hover:bg-pastel-accent text-white font-semibold shadow-lg shadow-pastel-dark/25 transition-all duration-300 hover:-translate-y-0.5 cursor-pointer">
+                                Kirim Permintaan Konsultasi
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8) Footer Profesional -->
+    <footer class="bg-white border-t border-pastel-light py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-lg bg-pastel-dark flex items-center justify-center text-white">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8M14 7h7v7"/>
+                        </svg>
+                    </div>
+                    <span class="text-lg font-bold text-ink">Biru<span class="text-pastel-dark">Finansi</span></span>
+                </div>
+                <p class="text-sm text-inkLight text-center">
+                    &copy; 2026 BiruFinansi. Seluruh hak cipta dilindungi. Membantu perencanaan keuangan Anda menjadi lebih tenang & terukur.
+                </p>
+                <div class="flex items-center gap-5 text-sm font-medium text-inkLight">
+                    <a href="#beranda" class="hover:text-pastel-dark transition-colors">Beranda</a>
+                    <a href="#layanan" class="hover:text-pastel-dark transition-colors">Layanan</a>
+                    <a href="#kalkulator" class="hover:text-pastel-dark transition-colors">Kalkulator</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast / Notifikasi Sukses Interaktif (pengganti alert()) -->
+    <div id="toastNotification" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 pointer-events-none transition-all duration-500 ease-out">
+        <div class="bg-white border border-pastel-dark/40 shadow-2xl rounded-2xl p-4 sm:p-5 flex items-start gap-4 max-w-sm">
+            <div class="w-10 h-10 rounded-xl bg-pastel-lightest text-pastel-dark flex items-center justify-center shrink-0">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                </svg>
+            </div>
+            <div>
+                <h4 class="text-sm font-bold text-ink">Permintaan Berhasil Dikirim!</h4>
+                <p id="toastMessage" class="text-xs text-inkLight mt-1 leading-relaxed">Terima kasih, tim BiruFinansi akan segera menghubungi Anda.</p>
+            </div>
+            <button id="closeToastBtn" aria-label="Tutup notifikasi" class="text-inkLight hover:text-ink">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- JavaScript Interaktif -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Mobile Menu Toggle
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            // 2. Scroll Reveal Animation (Intersection Observer)
+            const revealElements = document.querySelectorAll('.reveal');
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            revealElements.forEach(el => revealObserver.observe(el));
+
+            // 3. Counter Angka Statistik
+            const counters = document.querySelectorAll('.counter');
+            let counterStarted = false;
+
+            const startCounters = () => {
+                counters.forEach(counter => {
+                    const target = +counter.getAttribute('data-target');
+                    const duration = 1600;
+                    const stepTime = 20;
+                    const totalSteps = duration / stepTime;
+                    const increment = target / totalSteps;
+                    let current = 0;
+
+                    const timer = setInterval(() => {
+                        current += increment;
+                        if (current >= target) {
+                            counter.textContent = target;
+                            clearInterval(timer);
+                        } else {
+                            counter.textContent = Math.floor(current);
+                        }
+                    }, stepTime);
+                });
+            };
+
+            const statsObserver = new IntersectionObserver((entries) => {
+                if (entries[0].isIntersecting && !counterStarted) {
+                    counterStarted = true;
+                    startCounters();
+                }
+            }, { threshold: 0.3 });
+
+            if (counters.length > 0) {
+                statsObserver.observe(counters[0].closest('section'));
+            }
+
+            // 4. Mini Chart di Hero Section
+            const heroCtx = document.getElementById('heroMiniChart').getContext('2d');
+            const heroGradient = heroCtx.createLinearGradient(0, 0, 0, 180);
+            heroGradient.addColorStop(0, 'rgba(118, 159, 205, 0.38)');
+            heroGradient.addColorStop(1, 'rgba(235, 244, 248, 0.02)');
+
+            new Chart(heroCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Jan', 'Mar', 'Mei', 'Jul', 'Sep', 'Nov'],
+                    datasets: [{
+                        label: 'Aset',
+                        data: [42, 50, 56, 68, 79, 94],
+                        borderColor: '#769FCD',
+                        backgroundColor: heroGradient,
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.42,
+                        pointRadius: 4,
+                        pointBackgroundColor: '#FFFFFF',
+                        pointBorderColor: '#769FCD',
+                        pointBorderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false }, tooltip: { enabled: true } },
+                    scales: {
+                        x: { grid: { display: false }, ticks: { color: '#526577', font: { size: 11 } } },
+                        y: { display: false }
+                    }
+                }
+            });
+
+            // 5. Kalkulator Simulasi Proyeksi Keuangan + Chart.js
+            const initialInput = document.getElementById('initialAmount');
+            const rateInput = document.getElementById('growthRate');
+            const durationInput = document.getElementById('durationYears');
+
+            const initialDisplay = document.getElementById('initialAmountDisplay');
+            const rateDisplay = document.getElementById('growthRateDisplay');
+            const durationDisplay = document.getElementById('durationYearsDisplay');
+            const finalDisplay = document.getElementById('finalResultDisplay');
+            const gainDisplay = document.getElementById('totalGainDisplay');
+
+            const formatRupiah = (num) => {
+                return 'Rp ' + Math.round(num).toLocaleString('id-ID');
+            };
+
+            const projCtx = document.getElementById('projectionChart').getContext('2d');
+            const projGradient = projCtx.createLinearGradient(0, 0, 0, 300);
+            projGradient.addColorStop(0, 'rgba(118, 159, 205, 0.45)');
+            projGradient.addColorStop(1, 'rgba(214, 230, 242, 0.05)');
+
+            let projectionChart = new Chart(projCtx, {
+                type: 'line',
+                data: {
+                    labels: [],
+                    datasets: [{
+                        label: 'Nilai Proyeksi (Rp)',
+                        data: [],
+                        borderColor: '#5482B8',
+                        backgroundColor: projGradient,
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.35,
+                        pointRadius: 5,
+                        pointHoverRadius: 7,
+                        pointBackgroundColor: '#FFFFFF',
+                        pointBorderColor: '#5482B8',
+                        pointBorderWidth: 2.5
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: '#2C3E50',
+                            padding: 12,
+                            cornerRadius: 10,
+                            callbacks: {
+                                label: function(context) {
+                                    return formatRupiah(context.parsed.y);
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: { display: false },
+                            ticks: { color: '#526577', font: { size: 12 } }
+                        },
+                        y: {
+                            grid: { color: 'rgba(185, 215, 234, 0.4)' },
+                            ticks: {
+                                color: '#526577',
+                                font: { size: 11 },
+                                callback: function(value) {
+                                    if (value >= 1000000000) return 'Rp ' + (value / 1000000000).toFixed(1) + ' M';
+                                    return 'Rp ' + (value / 1000000).toFixed(0) + ' Jt';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            function updateProjection() {
+                const initial = parseFloat(initialInput.value);
+                const rate = parseFloat(rateInput.value) / 100;
+                const years = parseInt(durationInput.value);
+
+                initialDisplay.textContent = formatRupiah(initial);
+                rateDisplay.textContent = Math.round(rate * 100) + '%';
+                durationDisplay.textContent = years + ' Tahun';
+
+                const labels = [];
+                const values = [];
+
+                for (let i = 0; i <= years; i++) {
+                    labels.push(i === 0 ? 'Awal' : 'Thn ' + i);
+                    const amount = initial * Math.pow(1 + rate, i);
+                    values.push(Math.round(amount));
+                }
+
+                const finalValue = values[values.length - 1];
+                const gain = finalValue - initial;
+
+                finalDisplay.textContent = formatRupiah(finalValue);
+                gainDisplay.textContent = '+' + formatRupiah(gain);
+
+                projectionChart.data.labels = labels;
+                projectionChart.data.datasets[0].data = values;
+                projectionChart.update();
+            }
+
+            initialInput.addEventListener('input', updateProjection);
+            rateInput.addEventListener('input', updateProjection);
+            durationInput.addEventListener('input', updateProjection);
+
+            // Hitung awal saat halaman dimuat
+            updateProjection();
+
+            // 6. Form Submission & Toast Notification
+            const form = document.getElementById('consultationForm');
+            const toast = document.getElementById('toastNotification');
+            const toastMessage = document.getElementById('toastMessage');
+            const closeToastBtn = document.getElementById('closeToastBtn');
+            let toastTimeout;
+
+            function showToast(msg) {
+                toastMessage.textContent = msg;
+                toast.classList.remove('translate-y-24', 'opacity-0', 'pointer-events-none');
+                clearTimeout(toastTimeout);
+                toastTimeout = setTimeout(() => {
+                    hideToast();
+                }, 5000);
+            }
+
+            function hideToast() {
+                toast.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
+            }
+
+            closeToastBtn.addEventListener('click', hideToast);
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const nama = document.getElementById('nama').value.trim();
+                const layanan = document.getElementById('layananSelect').value;
+
+                showToast(`Halo ${nama}, permintaan konsultasi "${layanan}" telah kami terima. Tim BiruFinansi akan segera menghubungi Anda.`);
+                form.reset();
+            });
+        });
+    </script>
+</body>
+</html>
