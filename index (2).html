@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BiruFinansi — Jasa Penyusunan Proyeksi Keuangan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-wrapper">
+      <a href="#" class="brand">
+        <img src="images/logo.svg" alt="Logo BiruFinansi" />
+        <span>BiruFinansi</span>
+      </a>
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Buka menu">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#layanan">Layanan</a></li>
+        <li><a href="#kalkulator">Kalkulator</a></li>
+        <li><a href="#konsultasi" class="btn btn-primary">Konsultasi Gratis</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="reveal">
+        <span class="badge">Perencanaan & Proyeksi Keuangan Terstruktur</span>
+        <h1>Rancang Masa Depan Finansial Lebih <span>Tenang & Terukur</span></h1>
+        <p>
+          Kami membantu bisnis, UMKM, dan individu menyusun proyeksi arus kas, rencana anggaran, serta simulasi pertumbuhan aset secara akurat dengan tampilan yang mudah dipahami.
+        </p>
+        <div class="hero-actions">
+          <a href="#kalkulator" class="btn btn-primary">Coba Kalkulator Proyeksi</a>
+          <a href="#layanan" class="btn btn-outline">Lihat Layanan</a>
+        </div>
+      </div>
+      <div class="hero-image reveal">
+        <img src="images/hero-finance.svg" alt="Ilustrasi Dashboard Proyeksi Keuangan" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="stats">
+    <div class="container">
+      <div class="stats-grid reveal">
+        <div class="stat-item">
+          <div class="stat-number" data-target="150" data-suffix="+">0</div>
+          <div class="stat-label">Klien Terbantu</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" data-target="98" data-suffix="%">0</div>
+          <div class="stat-label">Tingkat Kepuasan</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" data-target="5" data-suffix=" Thn">0</div>
+          <div class="stat-label">Rata-rata Horizon Proyeksi</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="layanan" class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <h2>Layanan Utama Kami</h2>
+        <p>Pendekatan sistematis dari analisis kondisi keuangan saat ini hingga strategi pertumbuhan jangka panjang.</p>
+      </div>
+      <div class="services-grid">
+        <div class="card reveal">
+          <div class="card-icon">📊</div>
+          <h3>Proyeksi Arus Kas</h3>
+          <p>Pemetaan pemasukan dan pengeluaran bulanan hingga 5 tahun ke depan untuk mencegah risiko defisit kas.</p>
+        </div>
+        <div class="card reveal">
+          <div class="card-icon">🧭</div>
+          <h3>Financial Check-Up</h3>
+          <p>Evaluasi menyeluruh rasio likuiditas, utang, dana darurat, dan efisiensi biaya operasional atau pribadi.</p>
+        </div>
+        <div class="card reveal">
+          <div class="card-icon">📈</div>
+          <h3>Simulasi Pertumbuhan Aset</h3>
+          <p>Skenario konservatif, moderat, dan agresif agar setiap keputusan investasi tetap selaras dengan profil risiko.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Calculator -->
+  <section id="kalkulator" class="section">
+    <div class="container">
+      <div class="calc-section reveal">
+        <div class="section-header" style="margin-bottom: 32px;">
+          <h2>Simulasi Proyeksi Keuangan</h2>
+          <p>Masukkan angka estimasi Anda untuk melihat gambaran pertumbuhan dana secara interaktif.</p>
+        </div>
+        <div class="calc-grid">
+          <div>
+            <div class="form-group">
+              <label for="initialFund">Modal Awal (Rp)</label>
+              <input type="number" id="initialFund" value="25000000" min="0" step="1000000" />
+            </div>
+            <div class="form-group">
+              <label for="monthlyAdd">Setoran / Tabungan per Bulan (Rp)</label>
+              <input type="number" id="monthlyAdd" value="2000000" min="0" step="500000" />
+            </div>
+            <div class="form-group">
+              <label for="annualRate">Estimasi Imbal Hasil per Tahun (%)</label>
+              <input type="number" id="annualRate" value="8" min="0" max="50" step="0.5" />
+            </div>
+            <div class="form-group">
+              <label for="years">Jangka Waktu (Tahun)</label>
+              <input type="number" id="years" value="5" min="1" max="30" />
+            </div>
+            <button type="button" id="calcBtn" class="btn btn-primary" style="width: 100%;">Hitung Proyeksi</button>
+          </div>
+          <div class="chart-card">
+            <canvas id="projectionChart"></canvas>
+            <div class="result-summary">
+              <div class="result-box">
+                <span>Estimasi Total Akhir</span>
+                <strong id="finalResult">Rp 0</strong>
+              </div>
+              <div class="result-box">
+                <span>Estimasi Pertumbuhan</span>
+                <strong id="totalGrowth">Rp 0</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Form -->
+  <section id="konsultasi" class="section">
+    <div class="container">
+      <div class="contact-card reveal">
+        <div class="section-header" style="margin-bottom: 28px;">
+          <h2>Jadwalkan Konsultasi</h2>
+          <p>Tinggalkan kontak Anda, tim kami akan segera menghubungi untuk sesi diskusi awal.</p>
+        </div>
+        <form id="contactForm">
+          <div class="form-group">
+            <label for="name">Nama Lengkap</label>
+            <input type="text" id="name" placeholder="Contoh: Rina Pratama" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Email atau WhatsApp</label>
+            <input type="text" id="email" placeholder="Contoh: rina@email.com / 0812..." required />
+          </div>
+          <div class="form-group">
+            <label for="service">Kebutuhan Utama</label>
+            <select id="service">
+              <option value="arus-kas">Proyeksi Arus Kas Bisnis</option>
+              <option value="check-up">Financial Check-Up</option>
+              <option value="aset">Simulasi Pertumbuhan Aset</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">Catatan Singkat</label>
+            <textarea id="message" rows="3" placeholder="Ceritakan singkat kebutuhan proyeksi keuangan Anda..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Kirim Permintaan Konsultasi</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>© 2026 BiruFinansi. Semua hak cipta dilindungi.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
